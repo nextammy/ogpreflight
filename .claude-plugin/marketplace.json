@@ -1,0 +1,14 @@
+{
+  "name": "ogpreflight",
+  "owner": {
+    "name": "nextammy",
+    "url": "https://github.com/nextammy"
+  },
+  "plugins": [
+    {
+      "name": "ogpreflight",
+      "source": "./",
+      "description": "An agent skill that finds and fixes broken link previews on your site."
+    }
+  ]
+}

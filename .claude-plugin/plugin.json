@@ -1,0 +1,19 @@
+{
+  "name": "ogpreflight",
+  "version": "0.1.0",
+  "description": "An agent skill that finds and fixes broken link previews on your site.",
+  "author": {
+    "name": "nextammy",
+    "url": "https://github.com/nextammy"
+  },
+  "homepage": "https://nextammy.github.io/ogpreflight/",
+  "repository": "https://github.com/nextammy/ogpreflight",
+  "license": "MIT",
+  "keywords": [
+    "open-graph",
+    "og-image",
+    "twitter-card",
+    "seo",
+    "link-preview"
+  ]
+}

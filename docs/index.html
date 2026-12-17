@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ogpreflight: fix broken link previews before you deploy</title>
+  <meta name="description" content="An agent skill that finds and fixes broken link previews on your site. Checks Open Graph and X card tags against the real image files in your build.">
+  <link rel="canonical" href="https://nextammy.github.io/ogpreflight/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nextammy.github.io/ogpreflight/">
+  <meta property="og:title" content="ogpreflight: fix broken link previews before you deploy">
+  <meta property="og:description" content="An agent skill that finds and fixes broken link previews on your site. CLI and GitHub Action too.">
+  <meta property="og:image" content="https://nextammy.github.io/ogpreflight/hero.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Before: a shared link with no picture and three errors. After: a large card with an image.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0d1117; color: #e6edf3; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+    h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 21px; color: #9da7b3; margin: 0 0 32px; }
+    img.hero { width: 100%; height: auto; border-radius: 14px; border: 1px solid #30363d; display: block; }
+    h2 { font-size: 22px; margin: 44px 0 12px; }
+    pre { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 8px 0 18px; }
+    code { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #c9d1d9; }
+    .label { font-size: 14px; color: #9da7b3; text-transform: uppercase; letter-spacing: .06em; margin-top: 20px; }
+    ul { padding-left: 20px; } li { margin: 6px 0; }
+    a { color: #58a6ff; }
+    .cta { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 8px; background: #238636; color: #fff; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 56px; color: #7d8590; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ogpreflight</h1>
+  <p class="lead">An agent skill that finds and fixes broken link previews on your site, before you deploy.</p>
+  <img class="hero" src="hero.png" width="1280" height="640" alt="Before: a shared link with no picture and three errors. After: a large card with an image.">
+
+  <h2>Install</h2>
+  <div class="label">In your coding agent (Claude Code, Codex, Cursor)</div>
+  <pre><code>npx skills add nextammy/ogpreflight</code></pre>
+  <p>Then ask your agent: <em>check my link previews before I deploy</em>. It builds the site, runs the check, fixes the templates and checks again.</p>
+  <div class="label">In your terminal</div>
+  <pre><code>pipx install ogpreflight
+ogpreflight dist/</code></pre>
+  <div class="label">In GitHub Actions</div>
+  <pre><code>- uses: nextammy/ogpreflight@v0.1.0
+  with:
+    path: dist</code></pre>
+
+  <h2>What it catches</h2>
+  <ul>
+    <li>Pages with no <code>og:image</code>, or an image that is not in your build</li>
+    <li>Relative image URLs that crawlers ignore</li>
+    <li>SVG and AVIF images that no platform shows</li>
+    <li>Images that are too small, too heavy or the wrong shape for a large card</li>
+    <li>Missing <code>twitter:card</code>, so X shows a small thumbnail</li>
+    <li>Titles and descriptions that get cut off, and 20 more checks</li>
+  </ul>
+  <p>It reads the HTML and the real image files you are about to ship, every page at once, offline, with zero dependencies.</p>
+
+  <a class="cta" href="https://github.com/nextammy/ogpreflight">View on GitHub</a>
+
+  <footer>MIT licensed. Made by <a href="https://github.com/nextammy">nextammy</a>.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e . pytest
+      - run: pytest -q
+      - name: Demo site reports its known problems
+        run: |
+          set +e
+          ogpreflight examples/demo-site --format json > report.json
+          code=$?
+          set -e
+          test "$code" = "1"
+          python -c "import json; s = json.load(open('report.json'))['summary']; assert (s['error'], s['warning']) == (4, 3), s"
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action on the clean demo page
+        uses: ./
+        with:
+          path: examples/demo-site/index.html
+          strict: true
+      - name: Check the project site's own link preview
+        uses: ./
+        with:
+          path: docs
+          base-url: https://nextammy.github.io/ogpreflight/
+          strict: true
